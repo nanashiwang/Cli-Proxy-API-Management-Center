@@ -143,6 +143,7 @@ function keyMembers(raw: unknown, family: RoutingKeyFamily): RoutingMember[] {
       members.push({
         key: `key:${family}:${groupIndex}:${keyIndex}`,
         kind: 'apiKey',
+        platformIcon: readText(key['platform-icon']) || undefined,
         family,
         name: groupName || host || family,
         detail: [host && host !== groupName ? host : '', masked].filter(Boolean).join(' · '),
@@ -214,6 +215,7 @@ function credentialMember(file: AuthFileItem): RoutingMember | null {
   const base = stripJsonExtension(name);
   const primary = readText(file.email) || readText(file.projectId) || base;
   return {
+    platformIcon: readText(file.platform_icon) || undefined,
     key: `cred:${name}`,
     kind: 'credential',
     family: readText(file.type) || readText(file.provider) || 'unknown',

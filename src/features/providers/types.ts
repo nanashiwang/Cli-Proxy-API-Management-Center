@@ -175,6 +175,7 @@ export interface SponsorKeyEntryInput extends ProviderBehaviorOptions {
   disableCooling?: boolean;
   runtimePolicy?: RuntimePolicyDraft;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
   models: ModelEntryInput[];
 }
@@ -186,6 +187,7 @@ export interface ApiKeyEntryInput {
   apiKey: string;
   existingApiKey?: string;
   proxyUrl: string;
+  platformIcon?: string;
   weight?: number;
   authIndex?: string;
 }
@@ -211,6 +213,7 @@ export interface ProviderEntryFormInput extends ProviderBehaviorOptions {
   disableCooling?: boolean;
   runtimePolicy?: RuntimePolicyDraft;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
 
   /** 高级折叠区 */

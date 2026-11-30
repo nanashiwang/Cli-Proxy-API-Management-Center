@@ -76,6 +76,7 @@ export function QuotaTimeline({
 }: QuotaTimelineProps) {
   const { t } = useTranslation();
   const [mode, setMode] = useState<TimelineMode>(initialMode);
+  const [account, setAccount] = useState('');
   const [offset, setOffset] = useState(initialOffset);
 
   // The clock has to advance on its own: bars are classified past/live/next
@@ -114,9 +115,12 @@ export function QuotaTimeline({
     [laneInputs]
   );
 
+  const selectedAccount = laneInputs.some(input => input.name === account) ? account : '';
+
   const lanes = useMemo(
     () =>
       laneInputs
+        .filter(input => !selectedAccount || input.name === selectedAccount)
         .flatMap((input) =>
           buildTimelineLanes(
             {
@@ -132,7 +136,7 @@ export function QuotaTimeline({
           )
         )
         .filter((lane) => laneHasWindow(lane) && (mode !== 'session' || lane.periodHours === 5)),
-    [laneInputs, mode, span.days, t]
+    [laneInputs, selectedAccount, mode, span.days, t]
   );
 
   /** Weekly: one cell per day. Session: one per 6 hours. */
@@ -198,6 +202,11 @@ export function QuotaTimeline({
         </div>
 
         <div className={styles.controls}>
+          <select className={styles.accountSelect} value={selectedAccount} onChange={e => setAccount(e.target.value)}
+            aria-label={t('usage_stats.filter_account')}>
+            <option value="">{t('usage_stats.all_account')}</option>
+            {laneInputs.map(input=><option key={input.name} value={input.name}>{input.displayName}</option>)}
+          </select>
           <div className={styles.nav}>
             <button
               type="button"

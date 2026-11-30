@@ -221,6 +221,7 @@ export const FIELD_VALUE_KEYS: Record<string, readonly string[]> = {
   payloadOverrideRules: ['payloadOverrideRules'],
   payloadOverrideRawRules: ['payloadOverrideRawRules'],
   payloadFilterRules: ['payloadFilterRules'],
+  promptRewrite: ['promptRewrite'],
   payloadReplaceRules: ['payloadReplaceRules'],
 };
 

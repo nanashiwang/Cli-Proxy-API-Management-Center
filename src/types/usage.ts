@@ -79,6 +79,8 @@ export type UsageErrorOrigin =
   'upstream_response' | 'upstream_connection' | 'proxy_processing' | 'unknown';
 
 export interface UsageRequestDetail {
+  failure_code?: string;
+  failure_category?: string;
   error_origin?: UsageErrorOrigin;
   timing?: UsageResponseTiming;
   diagnostics?: UsageDiagnostics;
@@ -382,6 +384,8 @@ export interface UsageTrend extends UsageDimensionSnapshot {
   avg_ttft_ms: number | null;
 }
 export interface UsageDimension extends UsageDimensionSnapshot {
+  providers?: string[];
+  platform_icon?: string;
   service?: UsageServiceHealth;
   key: string;
   label: string;

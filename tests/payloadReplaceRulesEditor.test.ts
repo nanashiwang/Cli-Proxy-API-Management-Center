@@ -136,7 +136,7 @@ describe('payload replacement editor', () => {
       'utf8'
     );
     const panels = source.split('<Collapsible').slice(1);
-    expect(panels).toHaveLength(6);
+    expect(panels).toHaveLength(7);
     for (const panel of panels) expect(panel.split('>')[0]).not.toContain('key=');
     expect(source).not.toContain('hasPayloadValidationErrors');
     expect(source).toContain('open: Boolean(opened[group]) || groupErrors[group]');

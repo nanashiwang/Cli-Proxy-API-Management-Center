@@ -18,6 +18,8 @@ import type { AuthFileItem } from '@/types';
 import { statusBarDataFromRecentRequests } from '@/utils/recentRequests';
 import { formatDateTimeValue, formatFileSize } from '@/utils/format';
 import {
+  accountIconProvider,
+  getAuthFileIcon,
   formatModified,
   getAuthFileStatusMessage,
   hasAuthFileStatusWarning,
@@ -96,6 +98,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const showModelsButton = !isRuntimeOnly || isAistudio;
   const showManualRefreshButton = !isRuntimeOnly && supportsAuthFileManualRefresh(providerKey);
   const isManualRefreshing = manualRefreshing[getAuthFileRefreshKey(file)] === true;
+  const icon = getAuthFileIcon(accountIconProvider(file.platform_icon, providerKey), resolvedTheme);
   const typeLabel = getTypeLabel(t, providerKey);
   const typeColor = getTypeColor(providerKey, resolvedTheme);
 
@@ -159,7 +162,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
               ...(typeColor.border ? { border: typeColor.border } : {}),
             }}
           >
-            {typeLabel}
+            {icon && <img src={icon} alt="" width={14} height={14} />} {typeLabel}
           </span>
           <span
             className={`${styles.account} ${identity.kind === 'fileName' ? styles.accountMono : ''}`}

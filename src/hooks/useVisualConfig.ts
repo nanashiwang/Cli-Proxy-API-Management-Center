@@ -202,6 +202,7 @@ const PAYLOAD_DIRTY_FIELDS = [
   'payloadOverrideRawRules',
   'payloadFilterRules',
   'payloadReplaceRules',
+  'promptRewrite',
 ] as const;
 
 const PAYLOAD_SECTIONS = [
@@ -211,6 +212,7 @@ const PAYLOAD_SECTIONS = [
   'override-raw',
   'filter',
   'replace',
+  'prompt-rewrite',
 ] as const;
 
 function hasPayloadDirtyFields(dirtyFields: Set<string>): boolean {
@@ -728,6 +730,33 @@ export function getPayloadReplaceValidationError(rule: PayloadReplaceRule): stri
 // JS object keys and numbers lose YAML source types (e.g. true and 1.0).
 // Match PayloadReplacement.UnmarshalYAML and PayloadReplaceTarget.UnmarshalYAML
 // before accepting the normalized values below.
+function parsePromptRewrites(value: unknown): VisualConfigValues['promptRewrite'] {
+  if (value == null) return [];
+  if (!Array.isArray(value)) throw new Error('Invalid payload.prompt-rewrite');
+  return value.map((entry, index) => {
+    const r = asRecord(entry);
+    if (
+      !r ||
+      typeof r.name !== 'string' ||
+      typeof r.pattern !== 'string' ||
+      (r.replacement != null && typeof r.replacement !== 'string') ||
+      (r.mode !== 'prefix' && r.mode !== 'regex') ||
+      (r.providers != null &&
+        (!Array.isArray(r.providers) || !r.providers.every((p) => typeof p === 'string')))
+    ) {
+      throw new Error('Invalid payload.prompt-rewrite');
+    }
+    return {
+      id: 'prompt-' + index,
+      name: r.name,
+      pattern: r.pattern,
+      replacement: r.replacement ?? '',
+      mode: r.mode,
+      providers: r.providers ?? [],
+    };
+  });
+}
+
 function parsePayloadReplaceRules(raw: unknown, document: YamlDocument): PayloadReplaceRule[] {
   const resolve = (node: unknown): unknown => (isAlias(node) ? node.resolve(document) : node);
   const get = (node: unknown, key: string): unknown => {
@@ -1467,6 +1496,11 @@ function alignRebasedValues(
       baseline.payloadOverrideRawRules,
       draft.payloadOverrideRawRules
     ),
+    promptRewrite: alignRebasedEntries(
+      baseline.promptRewrite,
+      draft.promptRewrite,
+      (rule) => rule.name
+    ),
     payloadReplaceRules: alignRebasedEntries(
       baseline.payloadReplaceRules,
       draft.payloadReplaceRules,
@@ -1703,6 +1737,12 @@ function getNextDirtyFields(
       )
     );
   }
+  if (Object.prototype.hasOwnProperty.call(patch, 'promptRewrite')) {
+    updateDirty(
+      'promptRewrite',
+      withoutEditorIds(nextValues.promptRewrite) === withoutEditorIds(baselineValues.promptRewrite)
+    );
+  }
   if (Object.prototype.hasOwnProperty.call(patch, 'payloadReplaceRules')) {
     updateDirty(
       'payloadReplaceRules',
@@ -1804,7 +1844,10 @@ function parseVisualValuesFromYaml(yamlContent: string): VisualConfigValues {
 
   const parsedRaw: unknown = parseYaml(yamlContent) || {};
   const parsed = asRecord(parsedRaw) ?? {};
-  const quotaGuard = { ...asRecord(parsed['codex-quota-guard']), ...asRecord(parsed['quota-guard']) };
+  const quotaGuard = {
+    ...asRecord(parsed['codex-quota-guard']),
+    ...asRecord(parsed['quota-guard']),
+  };
   const v8Server = asRecord(parsed?.['server']);
   const v8Routing = asRecord(parsed?.['routing']);
   const v8RoutingRetry = asRecord(v8Routing?.['retry']);
@@ -1950,6 +1993,7 @@ function parseVisualValuesFromYaml(yamlContent: string): VisualConfigValues {
     payloadOverrideRules: parsePayloadRules(payload?.override),
     payloadOverrideRawRules: parseRawPayloadRules(payload?.['override-raw']),
     payloadFilterRules: parsePayloadFilterRules(payload?.filter),
+    promptRewrite: parsePromptRewrites(payload?.['prompt-rewrite']),
     payloadReplaceRules: parsePayloadReplaceRules(payload?.replace, document),
 
     streaming: {
@@ -2577,6 +2621,29 @@ export function useVisualConfig() {
               values.payloadOverrideRawRules,
               true
             );
+          }
+          if (dirtyFields.has('promptRewrite')) {
+            const path = ['requests', 'payload', 'prompt-rewrite'];
+            if (!values.promptRewrite.length) doc.deleteIn(path);
+            else {
+              const payload = doc.getIn(['requests', 'payload'], true) as YAMLMap;
+              const seq = ensureSeqValue(doc, payload, 'prompt-rewrite');
+              const nodes = new Map(
+                payloadBaseline.promptRewrite.map((rule, i) => [rule.id, seq.items[i]])
+              );
+              replaceSequenceItems(
+                seq,
+                values.promptRewrite.map((rule) => {
+                  const old = nodes.get(rule.id);
+                  const node = isMap(old) ? old : (doc.createNode({}) as YAMLMap);
+                  for (const key of ['name', 'mode', 'pattern', 'replacement'] as const)
+                    setMapValue(doc, node, key, rule[key]);
+                  if (rule.providers.length) setMapValue(doc, node, 'providers', rule.providers);
+                  else deleteMapValue(node, 'providers');
+                  return node;
+                })
+              );
+            }
           }
           if (dirtyFields.has('payloadReplaceRules')) {
             syncPayloadReplaceSequence(

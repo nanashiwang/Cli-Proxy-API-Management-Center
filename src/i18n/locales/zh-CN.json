@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "客户端配置",
+    "match": "匹配文本或表达式",
+    "capacity": "上游模型容量不足",
+    "icon": "账号图标",
+    "automatic": "平台默认",
+    "rewrite": "系统提示词改写",
+    "all": "全部平台",
+    "name": "规则名称",
+    "providers": "适用平台（留空表示全部）",
+    "mode": "匹配方式",
+    "prefix": "文本前缀",
+    "sample": "测试文本",
+    "preview": "预览",
+    "matched": "已匹配",
+    "unmatched": "未匹配"
+  },
   "common": {
     "login": "登录",
     "logout": "登出",

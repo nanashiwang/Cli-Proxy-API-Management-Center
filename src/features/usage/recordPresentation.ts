@@ -50,3 +50,36 @@ export const USAGE_RECORD_COLUMN_WIDTHS: Record<UsageRecordColumn, number> = {
   user_agent: 250,
   actions: 100,
 };
+
+export function usageFailureLabel(code?: string, category?: string): string | undefined {
+  switch (code) {
+    case 'upstream_capacity_unavailable':
+    case 'model_capacity_exceeded':
+    case 'overloaded_error':
+      return 'daily_port.capacity';
+    case 'rate_limit_exceeded':
+      return 'usage_stats.failure_categories.rate_limited';
+    case 'upstream_connection_closed':
+      return 'usage_stats.failure_categories.connection_closed';
+    case 'invalid_request':
+      return 'usage_stats.failure_categories.invalid_request';
+  }
+  if (
+    category &&
+    [
+      'stream_incomplete',
+      'cancelled',
+      'timeout',
+      'dns',
+      'tls',
+      'connection_refused',
+      'connection_closed',
+      'authentication',
+      'rate_limited',
+      'upstream_server',
+      'invalid_request',
+    ].includes(category)
+  ) {
+    return 'usage_stats.failure_categories.' + category;
+  }
+}

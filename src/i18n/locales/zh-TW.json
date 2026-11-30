@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "用戶端設定",
+    "match": "比對文字或運算式",
+    "capacity": "上游模型容量不足",
+    "icon": "帳號圖示",
+    "automatic": "平台預設",
+    "rewrite": "系統提示詞改寫",
+    "all": "所有平台",
+    "name": "規則名稱",
+    "providers": "適用平台（留空表示全部）",
+    "mode": "比對方式",
+    "prefix": "文字前綴",
+    "sample": "測試文字",
+    "preview": "預覽",
+    "matched": "已符合",
+    "unmatched": "未符合"
+  },
   "common": {
     "login": "登入",
     "logout": "登出",

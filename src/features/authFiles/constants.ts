@@ -172,7 +172,7 @@ export const getTypeColor = (type: string, resolvedTheme: ResolvedTheme): ThemeC
 
 export const getAuthFileIcon = (type: string, resolvedTheme: ResolvedTheme): string | null => {
   const iconEntry = AUTH_FILE_ICONS[normalizeProviderKey(type)];
-  if (!iconEntry) return null;
+  if (!Object.prototype.hasOwnProperty.call(AUTH_FILE_ICONS, normalizeProviderKey(type)) || !iconEntry) return null;
   return typeof iconEntry === 'string'
     ? iconEntry
     : resolvedTheme === 'dark'
@@ -189,6 +189,10 @@ export const isThemeSurfaceIconProvider = (type: string): boolean =>
 
 export const getThemeSurfaceIconBackground = (resolvedTheme: ResolvedTheme): string =>
   resolvedTheme === 'dark' ? '#ffffff' : '#000000';
+
+export function accountIconProvider(choice: unknown, fallback: string) {
+  return typeof choice === 'string' && Object.prototype.hasOwnProperty.call(AUTH_FILE_ICONS, choice) ? choice : fallback;
+}
 
 export const parsePriorityValue = (value: unknown): number | undefined => {
   if (typeof value === 'number') {

@@ -43,6 +43,7 @@ const serializeApiKeyEntry = (entry: ApiKeyEntry) => {
   if (entry.id) payload.id = entry.id;
   if (entry.note?.trim()) payload.note = entry.note.trim();
   if (entry.proxyUrl) payload['proxy-url'] = entry.proxyUrl;
+  if (entry.platformIcon) payload['platform-icon'] = entry.platformIcon;
   if (entry.weight !== undefined) payload.weight = entry.weight;
   return payload;
 };
@@ -86,6 +87,7 @@ const serializeProviderKey = (config: ProviderKeyConfig, family: ProviderFamily)
     ...serializeRuntimePolicy(config),
   };
   if (config.priority !== undefined) payload.priority = config.priority;
+  if (config.platformIcon) payload['platform-icon'] = config.platformIcon;
   if (config.weight !== undefined) payload.weight = config.weight;
   if (config.prefix?.trim()) payload.prefix = config.prefix.trim();
   if (config.baseUrl) payload['base-url'] = config.baseUrl;
@@ -158,6 +160,7 @@ const serializeVertexKey = (config: ProviderKeyConfig) => {
   };
   if (config.disableCooling !== undefined) payload['disable-cooling'] = config.disableCooling;
   if (config.priority !== undefined) payload.priority = config.priority;
+  if (config.platformIcon) payload['platform-icon'] = config.platformIcon;
   if (config.weight !== undefined) payload.weight = config.weight;
   if (config.prefix?.trim()) payload.prefix = config.prefix.trim();
   if (config.baseUrl) payload['base-url'] = config.baseUrl;
@@ -178,6 +181,7 @@ const serializeGeminiKey = (config: GeminiKeyConfig) => {
     ...serializeRuntimePolicy(config),
   };
   if (config.priority !== undefined) payload.priority = config.priority;
+  if (config.platformIcon) payload['platform-icon'] = config.platformIcon;
   if (config.weight !== undefined) payload.weight = config.weight;
   if (config.prefix?.trim()) payload.prefix = config.prefix.trim();
   if (config.baseUrl) payload['base-url'] = config.baseUrl;

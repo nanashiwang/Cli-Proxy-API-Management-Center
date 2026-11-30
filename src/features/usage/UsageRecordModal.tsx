@@ -1,3 +1,4 @@
+import { usageFailureLabel } from './recordPresentation';
 import { observedDuration, recordFirstOutput, recordFirstByte } from './timing';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -94,6 +95,7 @@ export function UsageRecordModal({
     : [];
   const tokenSum = tokenRows.reduce((sum, item) => sum + (item.value ?? 0), 0);
   let tokenOffset = 0;
+  const failure = record?.failed && usageFailureLabel(record.failure_code, record.failure_category);
   return (
     <Modal
       open={open}
@@ -119,6 +121,12 @@ export function UsageRecordModal({
                 {record.status_code || '—'} ·{' '}
                 {t(record.failed ? 'usage_stats.failed' : 'usage_stats.succeeded')}
               </span>
+              {failure && (
+                <p>
+                  {record.failure_code && <code>{record.failure_code} · </code>}
+                  {t(failure)}
+                </p>
+              )}
               <h3>{usageModelObservation(record).primary}</h3>
               <p>
                 {new Date(record.timestamp).toLocaleString()} · {record.provider}

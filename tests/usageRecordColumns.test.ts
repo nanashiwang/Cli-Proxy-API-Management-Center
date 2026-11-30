@@ -185,7 +185,8 @@ describe('usage record columns', () => {
       }),
     ]);
     const rows = cells(markup, 'tbody', 'td');
-    for (const index of [3, 5, 6, 11, 12])
+    expect(rows[3]).not.toContain(i18n.t('usage_stats.not_recorded'));
+    for (const index of [5, 6, 11, 12])
       expect(rows[index]).toContain(i18n.t('usage_stats.not_recorded'));
     for (const index of [5, 6]) {
       expect(rows[index]).toContain('data-transport="unknown"');

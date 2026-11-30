@@ -103,6 +103,10 @@ export function isPayloadReplaceRole(value: string): boolean {
   return PAYLOAD_REPLACE_ROLES.some((role) => role === value);
 }
 
+export type PromptRewriteDraft = {
+  id: string; name: string; providers: string[]; mode: 'prefix' | 'regex'; pattern: string; replacement: string;
+};
+
 export type PayloadReplaceRule = {
   id: string;
   models: PayloadRule['models'];
@@ -245,6 +249,7 @@ export type VisualConfigValues = {
   payloadOverrideRules: PayloadRule[];
   payloadOverrideRawRules: PayloadRule[];
   payloadFilterRules: PayloadFilterRule[];
+  promptRewrite: PromptRewriteDraft[];
   payloadReplaceRules: PayloadReplaceRule[];
   streaming: StreamingConfig;
 };
@@ -358,6 +363,7 @@ export const DEFAULT_VISUAL_VALUES: VisualConfigValues = {
   payloadOverrideRules: [],
   payloadOverrideRawRules: [],
   payloadFilterRules: [],
+  promptRewrite: [],
   payloadReplaceRules: [],
   streaming: {
     keepaliveSeconds: '',

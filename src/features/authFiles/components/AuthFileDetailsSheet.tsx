@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Sheet } from '@/components/ui/Sheet';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import {AccountIconSelect} from '@/features/authFiles/components/AccountIconSelect';
 import { Input } from '@/components/ui/Input';
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
 import { useNotificationStore } from '@/stores';
@@ -334,6 +335,7 @@ export function AuthFileDetailsSheet(props: AuthFileDetailsSheetProps) {
                     disabled={disableControls || editor.saving}
                     onChange={onChange}
                   />
+                  <AccountIconSelect value={editor.platformIcon} disabled={disableControls || editor.saving || !editor.json} onChange={v=>onChange('platformIcon',v)} />
                   <Input
                     label={t('auth_files.note_label')}
                     value={editor.note}

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { useAuthStore, useNotificationStore } from '@/stores';
+import { accountIconProvider, getAuthFileIcon } from '@/features/authFiles/constants';
+import { useThemeStore, useAuthStore, useNotificationStore } from '@/stores';
 import {
   accountPoolsApi,
   type AccountPoolsConfig,
@@ -22,6 +23,7 @@ import styles from './AccountPoolsPage.module.scss';
 
 export function AccountPoolsPage() {
   const { t } = useTranslation();
+  const theme = useThemeStore(state=>state.resolvedTheme);
   const apiBase = useAuthStore((state) => state.apiBase);
   const showConfirmation = useNotificationStore((state) => state.showConfirmation);
   const loadSequence = useRef(0);
@@ -549,6 +551,7 @@ export function AccountPoolsPage() {
           {data?.credentials
             .filter((a) => `${a.name} ${a.provider}`.toLowerCase().includes(search.toLowerCase()))
             .map((account) => {
+              const icon = getAuthFileIcon(accountIconProvider(account.platform_icon, account.provider),theme);
               const group = draft?.groups.find(
                 (g) => g.id === (members.get(account.id) ?? DEFAULT_GROUP)
               );
@@ -566,7 +569,7 @@ export function AccountPoolsPage() {
                     }
                   />
                   <span>
-                    <strong>{account.name}</strong>
+                    <strong>{icon && <img src={icon} alt="" width={14} height={14} />} {account.name}</strong>
                     <small>
                       {account.provider} · {group?.name}
                       {account.disabled ? ` · ${t('account_pools.paused')}` : ''}

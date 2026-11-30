@@ -35,3 +35,5 @@ Quota refresh keeps upstream raw response handling and personal next-check deadl
 The auth-file supported-model dialog edits per-file exclusions through field-only PATCH, with independent copy/search controls and save/discard handling. Candidates combine registered models with persisted exact exclusions so users can restore filtered models. Shared wildcard semantics and global OAuth locks remain distinct; wildcard rules are editable without inventing account support from the provider catalog. Runtime credentials remain read-only.
 
 The usage page enables error-origin filtering when the v8 dashboard advertises support. The cost cell distinguishes Fast and Ultrafast using the request-time billing snapshot.
+
+Daily upstream adaptation (2026-11-29) adds authenticated named system-prompt previews, provider-scoped prefix and regex rewrites, per-credential brand icons and filtered provider observations in usage diagnostics. Account icons are presentation metadata.

@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "클라이언트 설정",
+    "match": "일치 텍스트 또는 패턴",
+    "capacity": "상위 모델 용량 부족",
+    "icon": "계정 아이콘",
+    "automatic": "플랫폼 기본값",
+    "rewrite": "시스템 프롬프트 치환",
+    "all": "모든 제공업체",
+    "name": "규칙 이름",
+    "providers": "제공업체 (비워 두면 전체)",
+    "mode": "일치 방식",
+    "prefix": "텍스트 접두사",
+    "sample": "테스트 텍스트",
+    "preview": "미리 보기",
+    "matched": "일치",
+    "unmatched": "일치하지 않음"
+  },
   "common": {
     "login": "로그인",
     "logout": "로그아웃",

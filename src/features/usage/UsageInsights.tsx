@@ -1,3 +1,5 @@
+import { getAuthFileIcon, getTypeLabel, accountIconProvider } from '@/features/authFiles/constants';
+import { useThemeStore } from '@/stores';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { UsageDashboard, UsageDimension } from '@/types/usage';
@@ -257,6 +259,7 @@ export function UsageInsights({
               <DimensionRow
                 key={row.key}
                 row={row}
+                dimension={dimension}
                 total={data.summary.total_requests}
                 onClick={() =>
                   onDimension(
@@ -394,14 +397,18 @@ export function UsageInsights({
 
 function DimensionRow({
   row,
+  dimension,
   total,
   onClick,
 }: {
   row: UsageDimension;
+  dimension: 'models' | 'providers' | 'accounts';
   total: number;
   onClick: () => void;
 }) {
   const { t } = useTranslation();
+  const theme = useThemeStore((state) => state.resolvedTheme);
+  const providers = row.providers ?? (dimension === 'providers' ? [row.key] : []);
   return (
     <button
       type="button"
@@ -411,6 +418,23 @@ function DimensionRow({
     >
       <div>
         <strong>{row.label || '—'}</strong>
+        {providers.length > 0 && (
+          <span className={styles.observedProviders}>
+            {providers.map((provider) => {
+              const iconKey =
+                dimension === 'accounts'
+                  ? accountIconProvider(row.platform_icon, provider)
+                  : provider;
+              const icon = getAuthFileIcon(iconKey, theme);
+              return (
+                <span key={provider}>
+                  {icon && <img src={icon} alt="" width={14} height={14} />}
+                  {getTypeLabel(t, provider)}
+                </span>
+              );
+            })}
+          </span>
+        )}
         <small>
           {t('usage_stats.avg_latency')}: {formatDuration(row.avg_latency_ms)}
         </small>

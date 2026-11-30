@@ -11,6 +11,7 @@ import { makeClientId } from '@/types/visualConfig';
 import { generateSecureApiKey } from '@/utils/apiKey';
 import { maskApiKey } from '@/utils/format';
 import { isValidApiKeyCharset } from '@/utils/validation';
+import { clientConfigExample, type SetupClient } from './clientConfigExample';
 import { ApiKeyStrengthMeter } from './ApiKeyStrengthMeter';
 import styles from './Blocks.module.scss';
 
@@ -60,6 +61,9 @@ function ScopedApiKeysCardEditor({
   const apiKeyInputId = useId();
   const apiKeyHintId = `${apiKeyInputId}-hint`;
   const apiKeyErrorId = `${apiKeyInputId}-error`;
+  const [setupKey, setSetupKey] = useState<string | null>(null);
+  const [client, setClient] = useState<SetupClient>('Codex');
+  const example = setupKey === null ? null : clientConfigExample(client, apiBase, setupKey);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingApiKeyId, setEditingApiKeyId] = useState<string | null>(null);
   const [inputValue, setInputValue] = useState('');
@@ -170,6 +174,9 @@ function ScopedApiKeysCardEditor({
                 <span className={styles.apiKeyValue}>{maskApiKey(String(key || ''))}</span>
               </span>
               <span className={styles.apiKeyActions}>
+                <Button variant="ghost" size="sm" onClick={() => setSetupKey(key)}>
+                  {t('daily_port.setup')}
+                </Button>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -201,6 +208,35 @@ function ScopedApiKeysCardEditor({
         </ol>
       )}
 
+      <Modal
+        open={example !== null}
+        title={t('daily_port.setup')}
+        onClose={() => setSetupKey(null)}
+        footer={
+          <Button onClick={() => example && void handleCopy(example.text)}>
+            {t('common.copy')}
+          </Button>
+        }
+      >
+        {example && (
+          <>
+            <label className="form-group">
+              {t('daily_port.setup')}
+              <select
+                className="input"
+                value={client}
+                onChange={(e) => setClient(e.target.value as SetupClient)}
+              >
+                {(['Codex', 'Grok', 'Gemini'] as const).map((app) => (
+                  <option key={app}>{app}</option>
+                ))}
+              </select>
+            </label>
+            <code>{example.path}</code>
+            <pre className={styles.clientExample}>{example.text}</pre>
+          </>
+        )}
+      </Modal>
       <Modal
         open={modalOpen}
         onClose={closeModal}

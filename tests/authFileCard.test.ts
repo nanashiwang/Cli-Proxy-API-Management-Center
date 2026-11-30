@@ -13,9 +13,9 @@ const styles = readFileSync(
 );
 
 describe('auth file card presentation contract', () => {
-  test('uses identity rather than logos or duplicate status badges', () => {
-    expect(source).not.toContain('<img');
-    expect(source).not.toContain('getAuthFileIcon');
+  test('keeps the account identity and shows the configured platform icon', () => {
+    expect(source).toContain('accountIconProvider(file.platform_icon, providerKey)');
+    expect(source).toContain('src={icon} alt=""');
     expect(source).not.toContain('stateBadge');
     expect(source).toContain('<h3');
     expect(source).toContain('{identity.primary}');

@@ -1,3 +1,4 @@
+import {AccountIconSelect} from '@/features/authFiles/components/AccountIconSelect';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconPlus, IconX } from '@/components/ui/icons';
@@ -40,6 +41,7 @@ const keysFromTier = (tier: OpenCodeTierConfig): OpenCodeKeyFormInput[] =>
         existingApiKeyPreview: entry.apiKeyPreview,
         sourceIndex: entry.sourceIndex ?? index,
         priority: entry.priority,
+        platformIcon: entry.platformIcon,
         weight: entry.weight,
         proxyUrl: entry.proxyUrl ?? '',
         existingConfig: entry,
@@ -119,6 +121,7 @@ const buildTier = (
             : entry.existingApiKeyConfigured || undefined,
         sourceIndex: entry.sourceIndex,
         priority: entry.priority,
+        platformIcon: entry.platformIcon,
         weight: entry.weight,
         proxyUrl: entry.proxyUrl.trim() || undefined,
         note: entry.note.trim() || undefined,
@@ -270,6 +273,7 @@ export function OpenCodeProviderForm({
               />
             </div>
             <div className={styles.field}>
+              <AccountIconSelect disabled={mutating} value={entry.platformIcon} onChange={v=>updateKey(tier,index,{platformIcon:v})}/>
               <label className={styles.label}>{t('providersPage.openCode.note')}</label>
               <input
                 className={styles.input}

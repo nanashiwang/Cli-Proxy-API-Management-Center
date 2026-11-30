@@ -58,6 +58,7 @@ export interface ApiKeyEntry {
   sourceIndex?: number;
   apiKey: string;
   proxyUrl?: string;
+  platformIcon?: string;
   weight?: number;
   authIndex?: string;
 }
@@ -75,6 +76,7 @@ export interface GeminiKeyConfig extends ProviderRuntimePolicy {
   source?: ProviderSource;
   apiKey: string;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
   prefix?: string;
   baseUrl?: string;
@@ -90,6 +92,7 @@ export interface ProviderKeyConfig extends ProviderRuntimePolicy, ProviderBehavi
   source?: ProviderSource;
   apiKey: string;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
   prefix?: string;
   baseUrl?: string;
@@ -133,6 +136,7 @@ export interface OpenCodeKeyConfig {
   apiKeyRevision?: string;
   sourceIndex?: number;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
   proxyUrl?: string;
   headers?: Record<string, string>;
@@ -165,6 +169,7 @@ export interface OpenCodeKeyFormInput {
   existingApiKeyPreview?: string;
   sourceIndex?: number;
   priority?: number;
+  platformIcon?: string;
   weight?: number;
   proxyUrl: string;
   existingConfig?: OpenCodeKeyConfig;

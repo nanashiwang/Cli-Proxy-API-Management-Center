@@ -23,7 +23,8 @@
 .expandableTextarea {
   resize: none;
   min-height: 60px;
-  overflow: hidden;
+  max-height: 18rem;
+  overflow-y: auto;
   line-height: 1.5;
   padding-right: 32px;
 }
@@ -580,3 +581,5 @@
     transition: none;
   }
 }
+
+.clientExample { max-height: 45vh; overflow: auto; padding: 12px; background: var(--bg-secondary); }

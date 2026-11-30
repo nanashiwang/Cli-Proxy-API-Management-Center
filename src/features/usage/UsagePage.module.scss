@@ -382,7 +382,7 @@
 .dimensionHead,
 .dimensionRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(50px, 0.6fr) minmax(65px, 0.8fr) minmax(70px, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(55px, 0.7fr) minmax(70px, 0.85fr) minmax(75px, 1fr);
   gap: 8px;
   padding: 10px;
 }
@@ -799,6 +799,9 @@
   cursor: pointer;
 }
 .sortButton span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
   color: var(--text-tertiary);
 }
 .detailButton {
@@ -1410,4 +1413,12 @@
     padding: 4px 8px;
     font-size: 12px;
   }
+}
+
+.observedProviders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  font-size: 10px;
+  span { display: inline-flex; align-items: center; gap: 4px; }
 }

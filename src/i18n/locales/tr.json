@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "İstemci yapılandırması",
+    "match": "Eşleşecek metin veya ifade",
+    "capacity": "Üst model kapasitesi yetersiz",
+    "icon": "Hesap simgesi",
+    "automatic": "Platform varsayılanı",
+    "rewrite": "Sistem istemi değiştirme",
+    "all": "Tüm sağlayıcılar",
+    "name": "Kural adı",
+    "providers": "Sağlayıcılar (tümü için boş bırakın)",
+    "mode": "Eşleşme türü",
+    "prefix": "Metin öneki",
+    "sample": "Örnek metin",
+    "preview": "Önizleme",
+    "matched": "Eşleşti",
+    "unmatched": "Eşleşme yok"
+  },
   "common": {
     "login": "Giriş",
     "logout": "Çıkış",

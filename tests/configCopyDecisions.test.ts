@@ -126,7 +126,7 @@ describe('payload rule groups', () => {
   test('collapsible summaries carry only their titles', () => {
     const markup = renderSection(SectionPayload as ComponentType<Record<string, unknown>>);
     const summaries = markup.match(/<summary\b.*?<\/summary>/g) ?? [];
-    expect(summaries).toHaveLength(6);
+    expect(summaries).toHaveLength(7);
     for (const key of [
       'default_rules',
       'default_raw_rules',

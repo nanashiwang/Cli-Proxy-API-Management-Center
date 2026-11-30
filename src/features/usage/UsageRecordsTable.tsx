@@ -1,3 +1,4 @@
+import { usageFailureLabel } from './recordPresentation';
 import { recordFirstOutput, recordFirstByte } from './timing';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -88,6 +89,7 @@ export function UsageRecordsTable({
     </button>
   );
   const renderCell = (row: UsageRecord, column: UsageRecordColumn) => {
+    const failure = row.failed && usageFailureLabel(row.failure_code, row.failure_category);
     switch (column) {
       case 'account':
         return (
@@ -104,6 +106,12 @@ export function UsageRecordsTable({
               >
                 {row.status_code || t(row.failed ? 'usage_stats.failed' : 'usage_stats.succeeded')}
               </span>
+              {failure && (
+                <small>
+                  {row.failure_code && <code>{row.failure_code} · </code>}
+                  {t(failure)}
+                </small>
+              )}
               {row.failed && row.error_origin && (
                 <small>{t(`usage_stats.error_origins.${row.error_origin}`)}</small>
               )}
@@ -139,7 +147,9 @@ export function UsageRecordsTable({
             className={columnClass(column, styles.reasoningCell)}
             style={pinnedStyle(column)}
           >
-            <UsageReasoningEffort value={row.reasoning_effort} />
+            {usageRecordedText(row.reasoning_effort) && (
+              <UsageReasoningEffort value={row.reasoning_effort} />
+            )}
           </td>
         );
       case 'endpoint':

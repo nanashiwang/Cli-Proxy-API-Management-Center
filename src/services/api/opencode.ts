@@ -49,6 +49,7 @@ const normalizeKey = (value: unknown): OpenCodeKeyConfig | null => {
   const weight = numberOrUndefined(value.weight);
   const requestRetry = numberOrUndefined(value['request-retry']);
   if (priority !== undefined) key.priority = priority;
+  if (typeof value['platform-icon'] === 'string') key.platformIcon = value['platform-icon'];
   if (weight !== undefined) key.weight = weight;
   if (requestRetry !== undefined) key.requestRetry = requestRetry;
   if (typeof value['proxy-url'] === 'string' && value['proxy-url'].trim()) {
@@ -114,6 +115,7 @@ const serializeKey = (key: OpenCodeKeyConfig) => {
     'api-key-revision': apiKey ? undefined : key.apiKeyRevision,
     'source-index': key.sourceIndex,
     priority: key.priority,
+    'platform-icon': key.platformIcon || undefined,
     weight: key.weight,
     'proxy-url': key.proxyUrl?.trim() || undefined,
     headers: serializeHeaders(key.headers),

@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "Cấu hình máy khách",
+    "match": "Văn bản hoặc mẫu so khớp",
+    "capacity": "Mô hình thượng nguồn không đủ năng lực",
+    "icon": "Biểu tượng tài khoản",
+    "automatic": "Mặc định của nền tảng",
+    "rewrite": "Viết lại chỉ dẫn hệ thống",
+    "all": "Mọi nhà cung cấp",
+    "name": "Tên quy tắc",
+    "providers": "Nhà cung cấp (để trống để chọn tất cả)",
+    "mode": "Kiểu so khớp",
+    "prefix": "Tiền tố văn bản",
+    "sample": "Văn bản mẫu",
+    "preview": "Xem trước",
+    "matched": "Khớp",
+    "unmatched": "Không khớp"
+  },
   "common": {
     "login": "Đăng nhập",
     "logout": "Đăng xuất",

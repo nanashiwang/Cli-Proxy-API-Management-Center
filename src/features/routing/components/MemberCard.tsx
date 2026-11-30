@@ -21,6 +21,10 @@ const FAMILY_BRANDS: Record<string, ProviderBrand> = {
 };
 
 function memberIcon(member: RoutingMember, theme: ResolvedTheme): string | null {
+  if (member.platformIcon) {
+    const icon = getAuthFileIcon(member.platformIcon,theme);
+    if (icon) return icon;
+  }
   if (member.kind === 'credential') return getAuthFileIcon(member.family, theme);
   const logo = PROVIDER_LOGOS[FAMILY_BRANDS[member.family]];
   if (!logo) return null;

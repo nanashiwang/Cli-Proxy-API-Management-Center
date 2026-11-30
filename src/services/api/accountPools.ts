@@ -21,6 +21,7 @@ export interface AccountPoolsConfig {
   'key-rules': AccountPoolKeyRule[];
 }
 export interface AccountPoolCredential {
+  platform_icon?: string;
   id: string;
   name: string;
   provider: string;

@@ -14,6 +14,7 @@ import { formatUSD } from '@/features/usage/utils';
 import { resolveQuotaErrorMessage } from '@/utils/quota';
 import { getQuotaDisplayName } from '@/utils/quota/identity';
 import {
+  accountIconProvider,
   getAuthFileIcon,
   getThemeSurfaceIconBackground,
   getTypeLabel,
@@ -113,7 +114,8 @@ export function QuotaCard(props: QuotaCardProps) {
           file.quotaProvider ?? file['quota_provider'] ?? file.provider ?? file.type ?? 'plugin'
         )
       : entry.type;
-  const iconSrc = getAuthFileIcon(providerType, resolvedTheme);
+  const iconProvider = accountIconProvider(file.platform_icon, providerType);
+  const iconSrc = getAuthFileIcon(iconProvider, resolvedTheme);
   const typeLabel = getTypeLabel(t, providerType);
   const errorMessage = resolveQuotaErrorMessage(
     t,
@@ -241,7 +243,7 @@ export function QuotaCard(props: QuotaCardProps) {
           className={styles.iconWrap}
           title={typeLabel}
           style={
-            isThemeSurfaceIconProvider(providerType)
+            isThemeSurfaceIconProvider(iconProvider)
               ? { background: getThemeSurfaceIconBackground(resolvedTheme) }
               : undefined
           }

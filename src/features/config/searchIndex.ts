@@ -766,6 +766,7 @@ export const CONFIG_FIELD_SEARCH_INDEX: ConfigFieldSearchEntry[] = [
     labelKey: L('sections.payload.override_raw_rules'),
     keywords: ['payload', 'rule', 'json'],
   },
+  { fieldId: 'promptRewrite', yamlKeys: ['requests','payload','prompt-rewrite'], sectionId: 'payload', labelKey: 'daily_port.rewrite', keywords: ['regex','prefix','preview','提示词','正则'] },
   {
     fieldId: 'payloadReplaceRules',
     yamlKeys: ['requests', 'payload', 'replace'],

@@ -73,6 +73,22 @@ const yaml = `requests:
 `;
 
 describe('payload replace pipeline', () => {
+  test('round trips named prompt rewrites, comments, scope and empty replacements', () => {
+    const source = `requests:
+  payload:
+    prompt-rewrite:
+      # keep this comment
+      - {name: intro, mode: regex, pattern: 'Hello (.*)', replacement: '$1', providers: [codex], extra: keep}
+`;
+    const saved = applyPayloadEdit(source, (v) => ({
+      promptRewrite: v.promptRewrite.map(r=>({...r, replacement:'', providers:['claude']}))
+    }));
+    const [rule] = parseVisualValuesFromYaml(saved).promptRewrite;
+    expect(rule.replacement).toBe('');
+    expect(rule.providers).toEqual(['claude']);
+    expect(saved).toContain('keep this comment');
+    expect(saved).toContain('extra: keep');
+  });
   test('preserves literal operands, order, comments and unknown fields', () => {
     const output = applyPayloadEdit(yaml, (values) => {
       const rule = values.payloadReplaceRules[0];

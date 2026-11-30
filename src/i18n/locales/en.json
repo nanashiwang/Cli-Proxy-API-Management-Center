@@ -1,4 +1,21 @@
 {
+  "daily_port": {
+    "setup": "Client configuration",
+    "match": "Match text or pattern",
+    "capacity": "Upstream model capacity unavailable",
+    "icon": "Account icon",
+    "automatic": "Platform default",
+    "rewrite": "System prompt rewrite",
+    "all": "All providers",
+    "name": "Rule name",
+    "providers": "Providers (empty for all)",
+    "mode": "Match mode",
+    "prefix": "Literal prefix",
+    "sample": "Sample text",
+    "preview": "Preview",
+    "matched": "Matched",
+    "unmatched": "No match"
+  },
   "common": {
     "login": "Login",
     "logout": "Logout",

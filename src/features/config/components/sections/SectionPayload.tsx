@@ -12,6 +12,7 @@ import { SectionCard } from '../SectionCard';
 import { FieldAnchor, FieldStack } from '../fields/FieldPrimitives';
 import { PayloadFilterRulesEditor } from '../blocks/PayloadFilterRulesEditor';
 import { PayloadReplaceRulesEditor } from '../blocks/PayloadReplaceRulesEditor';
+import { PromptRewriteEditor } from '../blocks/PromptRewriteEditor';
 import { PayloadRulesEditor } from '../blocks/PayloadRulesEditor';
 
 const Icon = CONFIG_TAB_ICONS.payload;
@@ -147,6 +148,15 @@ export function SectionPayload({ values, disabled, animateIn, onChange }: Config
           </Collapsible>
         </FieldAnchor>
 
+        <FieldAnchor fieldId="promptRewrite">
+          <Collapsible label={t('daily_port.rewrite')}>
+            <PromptRewriteEditor
+              rules={values.promptRewrite}
+              disabled={disabled}
+              onChange={(promptRewrite) => onChange({ promptRewrite })}
+            />
+          </Collapsible>
+        </FieldAnchor>
         <FieldAnchor fieldId="payloadReplaceRules">
           <Collapsible
             label={t('config_management.visual.payload_replace.title')}

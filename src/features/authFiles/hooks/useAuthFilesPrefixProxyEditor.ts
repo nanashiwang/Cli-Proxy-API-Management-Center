@@ -53,6 +53,7 @@ export type PrefixProxyEditorField =
   | 'websockets'
   | 'usingApi'
   | 'useSiwc'
+  | 'platformIcon'
   | 'note'
   | 'excludedModelsText'
   | 'headersText';
@@ -84,6 +85,7 @@ export type PrefixProxyEditorState = {
   useSiwcTouched: boolean;
   usingApi: boolean;
   usingApiTouched: boolean;
+  platformIcon?: string;
   note: string;
   noteTouched: boolean;
   excludedModelsText: string;
@@ -347,6 +349,9 @@ export const buildAuthFileFieldsPatch = (
     }
   }
 
+  if (editor.platformIcon !== undefined && editor.platformIcon !== normalizeTextField(original.platform_icon)) {
+    patch.platform_icon = editor.platformIcon || null;
+  }
   if (editor.noteTouched) {
     const originalNote = normalizeTextField(original.note);
     const nextNote = editor.note.trim();
@@ -448,6 +453,8 @@ const buildPrefixProxyUpdatedText = (
     next['disable-cooling'] = patch['disable-cooling'];
   }
 
+  if (patch.platform_icon === null) delete next.platform_icon;
+  else if (patch.platform_icon !== undefined) next.platform_icon = patch.platform_icon;
   if (patch.note !== undefined) {
     if (patch.note) {
       next.note = patch.note;
@@ -642,6 +649,7 @@ export function useAuthFilesPrefixProxyEditor(
           useSiwcTouched: false,
           usingApi,
           usingApiTouched: false,
+          platformIcon: normalizeTextField(json.platform_icon),
           note,
           noteTouched: false,
           excludedModelsText,
@@ -708,6 +716,7 @@ export function useAuthFilesPrefixProxyEditor(
       if (field === 'usingApi') {
         return { ...prev, usingApi: Boolean(value), usingApiTouched: true };
       }
+      if (field === 'platformIcon') return { ...prev, platformIcon: String(value) };
       if (field === 'note') return { ...prev, note: String(value), noteTouched: true };
       if (field === 'excludedModelsText') {
         return {

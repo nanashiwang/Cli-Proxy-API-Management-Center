@@ -114,6 +114,7 @@ const normalizeApiKeyEntry = (entry: unknown): ApiKeyEntry | null => {
     apiKey: trimmed,
     proxyUrl: proxyUrl ? String(proxyUrl) : undefined,
   };
+  if (typeof record?.['platform-icon'] === 'string') result.platformIcon = record['platform-icon'];
   if (weight !== undefined) result.weight = weight;
   if (authIndex) result.authIndex = authIndex;
   return result;
@@ -158,6 +159,7 @@ const normalizeProviderKeyConfig = (item: unknown): ProviderKeyConfig | null => 
     if (value !== undefined) config[key] = value;
   }
   const weight = readCredentialWeight(record?.weight);
+  if (typeof record?.['platform-icon'] === 'string') config.platformIcon = record['platform-icon'];
   if (weight !== undefined) config.weight = weight;
   const priority = record?.priority;
   if (priority !== undefined && priority !== null && String(priority).trim() !== '') {
@@ -245,6 +247,7 @@ const normalizeGeminiKeyConfig = (item: unknown): GeminiKeyConfig | null => {
 
   const config: GeminiKeyConfig = { apiKey: trimmed, ...normalizeRuntimePolicy(record) };
   const weight = readCredentialWeight(record?.weight);
+  if (typeof record?.['platform-icon'] === 'string') config.platformIcon = record['platform-icon'];
   if (weight !== undefined) config.weight = weight;
   const priority = record?.priority;
   if (priority !== undefined && priority !== null && String(priority).trim() !== '') {

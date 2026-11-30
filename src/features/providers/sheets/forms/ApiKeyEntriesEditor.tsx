@@ -1,3 +1,4 @@
+import {AccountIconSelect} from '@/features/authFiles/components/AccountIconSelect';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -194,6 +195,7 @@ export function ApiKeyEntriesEditor({
             {expanded ? (
               <div className={styles.entryCardBody}>
                 <div className={styles.field}>
+                  <AccountIconSelect value={entry.platformIcon} disabled={mutating} onChange={v=>onUpdate(idx,{platformIcon:v})}/>
                   <label className={styles.label} htmlFor={`key-note-${idx}`}>
                     {t('providersPage.form.keyNote')}
                   </label>

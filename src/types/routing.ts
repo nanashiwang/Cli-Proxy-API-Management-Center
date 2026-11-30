@@ -67,6 +67,7 @@ export interface RoutingWeightSlot {
 }
 
 export interface RoutingMember {
+  platformIcon?: string;
   key: string;
   kind: RoutingMemberKind;
   /** Brand or credential type, for icons and labels. */

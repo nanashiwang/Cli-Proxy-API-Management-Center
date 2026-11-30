@@ -1,3 +1,4 @@
+import {AccountIconSelect} from '@/features/authFiles/components/AccountIconSelect';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -167,6 +168,7 @@ function buildInitialForm(
             existingApiKey: entry.apiKey,
             sourceIndex: entry.sourceIndex,
             proxyUrl: entry.proxyUrl ?? '',
+            platformIcon: entry.platformIcon,
             weight: entry.weight,
             authIndex: entry.authIndex,
           }))
@@ -192,6 +194,7 @@ function buildInitialForm(
     runtimePolicy: readRuntimePolicy(cfg),
     ...pickProviderBehavior(cfg, brand),
     priority: cfg.priority,
+    platformIcon: cfg.platformIcon,
     weight: cfg.weight,
     models: cfg.models?.length
       ? cfg.models.map((m) => ({
@@ -646,6 +649,7 @@ export function BaseProviderForm({
           </div>
         ) : null}
 
+        {brand !== 'openaiCompatibility' && <AccountIconSelect value={form.platformIcon} disabled={mutating} onChange={v=>updateField('platformIcon',v)}/>}
         {brand !== 'openaiCompatibility' ? (
           <div className={styles.field}>
             <FieldLabel
