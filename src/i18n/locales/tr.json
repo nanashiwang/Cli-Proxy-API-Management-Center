@@ -1,5 +1,7 @@
 {
   "daily_port": {
+    "continue_chat": "Sohbet, düzenleme ve uygulama modeli",
+    "continue_autocomplete": "Otomatik tamamlama modeli",
     "setup": "İstemci yapılandırması",
     "match": "Eşleşecek metin veya ifade",
     "capacity": "Üst model kapasitesi yetersiz",

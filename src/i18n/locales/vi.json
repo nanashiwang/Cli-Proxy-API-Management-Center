@@ -1,5 +1,7 @@
 {
   "daily_port": {
+    "continue_chat": "Mô hình trò chuyện, chỉnh sửa và áp dụng",
+    "continue_autocomplete": "Mô hình tự động hoàn thành",
     "setup": "Cấu hình máy khách",
     "match": "Văn bản hoặc mẫu so khớp",
     "capacity": "Mô hình thượng nguồn không đủ năng lực",

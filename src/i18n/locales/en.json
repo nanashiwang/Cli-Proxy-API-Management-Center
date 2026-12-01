@@ -1,5 +1,7 @@
 {
   "daily_port": {
+    "continue_chat": "Chat, edit and apply model",
+    "continue_autocomplete": "Autocomplete model",
     "setup": "Client configuration",
     "match": "Match text or pattern",
     "capacity": "Upstream model capacity unavailable",

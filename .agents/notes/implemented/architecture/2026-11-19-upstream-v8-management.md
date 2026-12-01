@@ -10,6 +10,8 @@ The personal management application diverges from upstream across provider ident
 
 The application merges the complete upstream history while retaining personal account pools, usage and service health, persisted provider/key identities and test preferences, OpenCode and quota guard. Use upstream v8 client transport and extend the backend's versioned management routes for personal APIs. Keep compatible legacy routes server-side. Carry new upstream UI entry points together with existing personal navigation. Choose the latest merged stable upstream tag as the frontend release base, then increment its CPA suffix.
 
+Continue setup adapts the model discovery and role selection from CLIProxyApp commit 5e190079 in the existing API key editor. The browser queries the inference catalog with the selected downstream key and keeps the result scoped to the open dialog. Copying YAML lets the operator merge it with local profiles without granting the web app filesystem access.
+
 ## Alternatives considered
 
 Selective backports avoid the v8 migration but do not meet the requested full feature integration. Replacing the personal application with upstream removes existing behavior. Keeping all old conflict sides leaves upstream contracts inconsistent. Integrating each conflict and validating both test families preserves intended behavior at a higher review cost.

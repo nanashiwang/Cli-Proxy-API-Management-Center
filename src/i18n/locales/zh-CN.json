@@ -1,5 +1,7 @@
 {
   "daily_port": {
+    "continue_chat": "聊天、编辑与应用模型",
+    "continue_autocomplete": "自动补全模型",
     "setup": "客户端配置",
     "match": "匹配文本或表达式",
     "capacity": "上游模型容量不足",

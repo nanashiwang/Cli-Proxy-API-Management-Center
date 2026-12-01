@@ -1,5 +1,7 @@
 {
   "daily_port": {
+    "continue_chat": "채팅·편집·적용 모델",
+    "continue_autocomplete": "자동 완성 모델",
     "setup": "클라이언트 설정",
     "match": "일치 텍스트 또는 패턴",
     "capacity": "상위 모델 용량 부족",
