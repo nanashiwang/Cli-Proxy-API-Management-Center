@@ -275,6 +275,8 @@ export function assignPriorities(
 const SETTING_FIELDS: readonly (keyof RoutingSettings)[] = [
   'strategy',
   'sessionAffinity',
+  'recentModelLoad',
+  'pinnedModels',
   'quotaPacing',
   'quotaPacingPool',
   'requestRetry',
@@ -490,6 +492,7 @@ export function resolveRoute(
       hasActive = true;
       if (
         strategy !== 'fill-first' &&
+        !(strategy === 'weighted-round-robin' && draft.settings.recentModelLoad) &&
         (strategy !== 'weighted-round-robin' ||
           !draft.settings.quotaPacing ||
           (board.settings.quotaPacing &&

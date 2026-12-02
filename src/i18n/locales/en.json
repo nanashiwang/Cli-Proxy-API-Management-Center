@@ -1872,6 +1872,8 @@
     "manual_details": "Manual query details"
   },
   "routing": {
+    "recent_model_load": "Balance concurrency and recent model requests",
+    "pinned_models": "Keep sessions on the same credential for these models (one per line)",
     "title": "Routing",
     "refresh": "Refresh",
     "refresh_discards": "Refreshing discards the unsaved arrangement.",
@@ -2813,6 +2815,7 @@
     "no": "No"
   },
   "usage_stats": {
+    "upstream_retry_after": "Upstream suggests retrying after {{seconds}} s",
     "all_error_origins": "All error origins",
     "error_origins": {
       "upstream_response": "Upstream response",

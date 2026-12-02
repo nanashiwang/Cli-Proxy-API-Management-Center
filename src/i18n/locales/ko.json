@@ -1872,6 +1872,8 @@
     "manual_details": "Manual query details"
   },
   "routing": {
+    "recent_model_load": "동시 실행 수와 최근 모델 요청으로 부하 분산",
+    "pinned_models": "세션 자격 증명을 고정할 모델(줄마다 하나)",
     "title": "라우팅",
     "refresh": "새로고침",
     "refresh_discards": "새로고침하면 저장하지 않은 배치가 사라집니다.",
@@ -2813,6 +2815,7 @@
     "no": "No"
   },
   "usage_stats": {
+    "upstream_retry_after": "업스트림 권장 재시도 시간: {{seconds}}초 후",
     "all_error_origins": "모든 오류 출처",
     "error_origins": {
       "upstream_response": "업스트림 응답 오류",

@@ -127,6 +127,13 @@ export function UsageRecordModal({
                   {t(failure)}
                 </p>
               )}
+              {record.failed && record.upstream_retry_after_seconds != null && (
+                <p>
+                  {t('usage_stats.upstream_retry_after', {
+                    seconds: record.upstream_retry_after_seconds,
+                  })}
+                </p>
+              )}
               <h3>{usageModelObservation(record).primary}</h3>
               <p>
                 {new Date(record.timestamp).toLocaleString()} · {record.provider}

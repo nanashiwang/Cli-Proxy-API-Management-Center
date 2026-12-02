@@ -1879,6 +1879,8 @@
     "manual_details": "手动查询详情"
   },
   "routing": {
+    "recent_model_load": "按并发和近期模型请求量均衡负载",
+    "pinned_models": "固定会话凭证的模型（每行一个）",
     "title": "路由编排",
     "refresh": "刷新",
     "refresh_discards": "刷新会丢弃未保存的路由调整。",
@@ -2820,6 +2822,7 @@
     "no": "否"
   },
   "usage_stats": {
+    "upstream_retry_after": "上游建议 {{seconds}} 秒后重试",
     "all_error_origins": "全部错误来源",
     "error_origins": {
       "upstream_response": "上游返回错误",

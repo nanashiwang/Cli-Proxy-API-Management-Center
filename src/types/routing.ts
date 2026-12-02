@@ -94,6 +94,8 @@ export interface RoutingMember {
 export interface RoutingSettings {
   strategy: RoutingStrategy;
   sessionAffinity: boolean;
+  recentModelLoad?: boolean;
+  pinnedModels?: string;
   quotaPacing: boolean;
   quotaPacingPool: string;
   requestRetry: number;

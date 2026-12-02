@@ -112,6 +112,13 @@ export function UsageRecordsTable({
                   {t(failure)}
                 </small>
               )}
+              {row.failed && row.upstream_retry_after_seconds != null && (
+                <small>
+                  {t('usage_stats.upstream_retry_after', {
+                    seconds: row.upstream_retry_after_seconds,
+                  })}
+                </small>
+              )}
               {row.failed && row.error_origin && (
                 <small>{t(`usage_stats.error_origins.${row.error_origin}`)}</small>
               )}

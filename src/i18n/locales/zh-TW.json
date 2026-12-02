@@ -1907,6 +1907,8 @@
     "manual_details": "手動查詢詳情"
   },
   "routing": {
+    "recent_model_load": "依並行數及近期模型請求量平衡負載",
+    "pinned_models": "固定工作階段憑證的模型（每行一個）",
     "title": "路由編排",
     "refresh": "重新整理",
     "refresh_discards": "重新整理會捨棄未儲存的路由調整。",
@@ -2848,6 +2850,7 @@
     "no": "否"
   },
   "usage_stats": {
+    "upstream_retry_after": "上游建議 {{seconds}} 秒後重試",
     "all_error_origins": "全部錯誤來源",
     "error_origins": {
       "upstream_response": "上游回應錯誤",

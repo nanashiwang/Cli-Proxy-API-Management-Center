@@ -1872,6 +1872,8 @@
     "manual_details": "Manual query details"
   },
   "routing": {
+    "recent_model_load": "Eşzamanlı ve son model isteklerine göre yükü dengele",
+    "pinned_models": "Oturum kimlik bilgisini sabitleyen modeller (her satıra bir ad)",
     "title": "Yönlendirme",
     "refresh": "Yenile",
     "refresh_discards": "Yenilemek kaydedilmemiş düzeni siler.",
@@ -2813,6 +2815,7 @@
     "no": "No"
   },
   "usage_stats": {
+    "upstream_retry_after": "Üst sağlayıcı {{seconds}} saniye sonra yeniden denemenizi öneriyor",
     "all_error_origins": "Tüm hata kaynakları",
     "error_origins": {
       "upstream_response": "Sağlayıcı yanıtı",

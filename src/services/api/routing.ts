@@ -105,7 +105,13 @@ export function normalizeRoutingStrategy(value: unknown): RoutingStrategy {
 
 export function readRoutingSettings(raw: unknown): RoutingSettings {
   const routing = readPath(raw, ['routing']);
+  const load = readPath(routing, ['recent-model-load']);
+  const models = readPath(routing, ['session-affinity-rebind-on-models']);
   return {
+    ...(typeof load === 'boolean' && { recentModelLoad: load }),
+    ...(Array.isArray(models) && {
+      pinnedModels: models.filter((model) => typeof model === 'string').join('\n'),
+    }),
     strategy: normalizeRoutingStrategy(readPath(routing, ['strategy'])),
     quotaPacing: readPath(routing, ['quota-pacing']) === true,
     quotaPacingPool: readText(readPath(routing, ['quota-pacing-pool'])),
@@ -309,6 +315,17 @@ export function buildRoutingConfigPatch(
   const routing: Record<string, unknown> = {};
   const retry: Record<string, unknown> = {};
   if (plan.settings.strategy !== undefined) routing.strategy = plan.settings.strategy;
+  if (plan.settings.recentModelLoad !== undefined)
+    routing['recent-model-load'] = plan.settings.recentModelLoad;
+  if (plan.settings.pinnedModels !== undefined)
+    routing['session-affinity-rebind-on-models'] = Array.from(
+      new Set(
+        plan.settings.pinnedModels
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      )
+    );
   if (plan.settings.quotaPacing !== undefined) routing['quota-pacing'] = plan.settings.quotaPacing;
   if (plan.settings.quotaPacingPool !== undefined)
     routing['quota-pacing-pool'] = plan.settings.quotaPacingPool;

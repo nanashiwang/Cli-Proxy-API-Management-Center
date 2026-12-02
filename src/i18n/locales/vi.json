@@ -1828,6 +1828,8 @@
     "manual_details": "Manual query details"
   },
   "routing": {
+    "recent_model_load": "Cân bằng theo số yêu cầu đồng thời và yêu cầu mô hình gần đây",
+    "pinned_models": "Mô hình giữ nguyên thông tin xác thực cho phiên (mỗi dòng một tên)",
     "title": "Định tuyến",
     "refresh": "Làm mới",
     "refresh_discards": "Làm mới sẽ bỏ cách sắp xếp chưa lưu.",
@@ -2815,6 +2817,7 @@
     "no": "No"
   },
   "usage_stats": {
+    "upstream_retry_after": "Nhà cung cấp đề nghị thử lại sau {{seconds}} giây",
     "all_error_origins": "Mọi nguồn lỗi",
     "error_origins": {
       "upstream_response": "Phản hồi từ nhà cung cấp",

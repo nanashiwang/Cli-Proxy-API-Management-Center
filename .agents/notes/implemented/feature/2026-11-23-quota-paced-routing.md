@@ -22,3 +22,5 @@ The board shows a snapshot. After its expiry it uses the manual weight until ref
 ## Verification
 
 Routing board tests exercise legacy reads, diagnosis expiry, scope, draft preview and PATCH. A local browser selected the Pilot group, confirmed both changes and read the saved scope back from the paired backend.
+
+The routing board reads capability-bearing defaults from the v8 config. Recent model load is visible for weighted routing and the fixed-model list for session affinity. The board suppresses percentage estimates with dynamic load because the client has no per-model concurrency history. Routing tests cover unsupported backends, key normalization and PATCH. A Chrome smoke check exercised both controls on the paired backend.

@@ -143,6 +143,29 @@ export function PolicyPanel({
         </div>
       </section>
 
+      {settings.recentModelLoad !== undefined && settings.strategy === 'weighted-round-robin' && (
+        <section className={styles.policyRow}>
+          <span className={styles.policyRowLabel}>{t('routing.recent_model_load')}</span>
+          <ToggleSwitch
+            checked={settings.recentModelLoad}
+            disabled={disabled}
+            onChange={(recentModelLoad) => update({ recentModelLoad })}
+            ariaLabel={t('routing.recent_model_load')}
+          />
+        </section>
+      )}
+      {settings.pinnedModels !== undefined && settings.sessionAffinity && (
+        <label className={styles.policySection}>
+          <span className={styles.policyLabel}>{t('routing.pinned_models')}</span>
+          <textarea
+            className="input"
+            value={settings.pinnedModels}
+            disabled={disabled}
+            rows={3}
+            onChange={(event) => update({ pinnedModels: event.target.value })}
+          />
+        </label>
+      )}
       {quotaPacingSupported && settings.strategy === 'weighted-round-robin' && (
         <>
           <section className={styles.policyRow}>

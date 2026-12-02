@@ -9,6 +9,8 @@ export function formatRoutingDuration(t: TFunction, seconds: number): string {
 
 export const SETTING_LABEL_KEYS: Record<keyof RoutingSettings, string> = {
   strategy: 'routing.strategy_label',
+  recentModelLoad: 'routing.recent_model_load',
+  pinnedModels: 'routing.pinned_models',
   quotaPacing: 'routing.pace_label',
   quotaPacingPool: 'routing.pace_pool',
   sessionAffinity: 'routing.affinity_label',

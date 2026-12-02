@@ -80,6 +80,7 @@ export type UsageErrorOrigin =
 
 export interface UsageRequestDetail {
   failure_code?: string;
+  upstream_retry_after_seconds?: number;
   failure_category?: string;
   error_origin?: UsageErrorOrigin;
   timing?: UsageResponseTiming;

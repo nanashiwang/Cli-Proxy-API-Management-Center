@@ -89,6 +89,30 @@ const catalog: RoutingModelCatalog = {
 };
 
 describe('routing board reading', () => {
+  test('round trips load balancing and a deduplicated per-model pin list', () => {
+    const raw = {
+      ...RAW,
+      routing: {
+        ...RAW.routing,
+        'recent-model-load': true,
+        'session-affinity-rebind-on-models': ['a', 'b'],
+      },
+    };
+    const board = buildRoutingBoard(raw, []);
+    expect(board.settings.recentModelLoad).toBe(true);
+    expect(board.settings.pinnedModels).toBe('a\nb');
+    expect(
+      buildRoutingConfigPatch(raw, board, {
+        changes: [],
+        priorities: {},
+        weights: {},
+        settings: { recentModelLoad: false, pinnedModels: ' b \n c\nb' },
+      })
+    ).toEqual({
+      routing: { 'recent-model-load': false, 'session-affinity-rebind-on-models': ['b', 'c'] },
+    });
+  });
+
   test('reads settings with CPA defaults for absent values', () => {
     expect(readRoutingSettings(RAW)).toEqual({
       strategy: 'weighted-round-robin',
