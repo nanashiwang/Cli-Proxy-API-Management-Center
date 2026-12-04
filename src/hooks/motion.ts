@@ -191,7 +191,8 @@ export function useCountUp(target: number, enabled = true): number {
       }
       const progress = Math.min(1, (timestamp - startTimestamp) / COUNT_UP_DURATION);
       const eased = easeOutQuart(progress);
-      setDisplayValue(Math.round(from + (target - from) * eased));
+      fromRef.current = Math.round(from + (target - from) * eased);
+      setDisplayValue(fromRef.current);
 
       if (progress < 1) {
         frameId = requestAnimationFrame(step);
@@ -204,7 +205,6 @@ export function useCountUp(target: number, enabled = true): number {
 
     return () => {
       cancelAnimationFrame(frameId);
-      fromRef.current = target;
     };
   }, [target, enabled]);
 

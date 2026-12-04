@@ -40,3 +40,5 @@ The usage page enables error-origin filtering when the v8 dashboard advertises s
 Daily upstream adaptation (2026-11-29) adds authenticated named system-prompt previews, provider-scoped prefix and regex rewrites, per-credential brand icons and filtered provider observations in usage diagnostics. Account icons are presentation metadata.
 
 Usage record rows and detail views display the nullable upstream Retry-After captured on the failing attempt.
+
+Credential cards display known Codex and Claude plans using the quota cache or existing Codex identity metadata. Dashboard metric updates use the shared reduced-motion-aware counter. Missing metrics retain their placeholder.

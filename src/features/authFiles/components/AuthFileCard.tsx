@@ -39,6 +39,10 @@ import { AuthFileCapacity } from './AuthFileCapacity';
 import { AuthFileCooldownSection } from './AuthFileCooldownSection';
 import { getSiwcBindingStatus, supportsSiwcBinding } from '@/features/oauth/siwcBinding';
 import { SiwcStatusBadge } from '@/features/oauth/components/SiwcStatusBadge';
+import { getQuotaCacheKey } from '@/utils/quota/identity';
+import { resolveCodexPlanType } from '@/utils/quota/resolvers';
+import { codexPlanLabelKey } from '@/features/quota/providers/codex/planLabel';
+import { useQuotaStore } from '@/stores/useQuotaStore';
 import styles from './AuthFileCard.module.scss';
 
 export type AuthFileCardProps = {
@@ -94,6 +98,20 @@ export function AuthFileCard(props: AuthFileCardProps) {
 
   const isRuntimeOnly = isRuntimeOnlyAuthFile(file);
   const providerKey = normalizeProviderKey(String(file.type ?? file.provider ?? 'unknown'));
+  const quotaKey = getQuotaCacheKey(file);
+  const cachedPlan = useQuotaStore((state) => {
+    if (providerKey === 'codex') return state.codexQuota[quotaKey]?.planType;
+    if (providerKey === 'claude') return state.claudeQuota[quotaKey]?.planType;
+    return null;
+  });
+  const planKey =
+    providerKey === 'codex'
+      ? codexPlanLabelKey(cachedPlan ?? resolveCodexPlanType(file))
+      : providerKey === 'claude' &&
+          cachedPlan &&
+          /^plan_(?:free|pro|max|max5|max20|team)$/.test(cachedPlan)
+        ? `claude_quota.${cachedPlan}`
+        : null;
   const isAistudio = providerKey === 'aistudio';
   const showModelsButton = !isRuntimeOnly || isAistudio;
   const showManualRefreshButton = !isRuntimeOnly && supportsAuthFileManualRefresh(providerKey);
@@ -171,6 +189,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
             {identity.primary}
           </span>
         </h3>
+        {planKey && !showQuotaLayout && <span className={styles.runtimeLabel}>{t(planKey)}</span>}
         {isRuntimeOnly && (
           <span className={styles.runtimeLabel}>{t('auth_files.type_virtual')}</span>
         )}

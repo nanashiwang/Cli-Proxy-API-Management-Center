@@ -10,6 +10,8 @@ The auth-files response already includes normalized backend quota snapshots, but
 
 Read existing codex_quota/provider_quota windows at the display boundary, without new backend endpoints or writes into the manual-response cache. Both hosts show backend percentages, original per-window observation/reset times and guard health. Preserve manual provider details in an explicitly labeled disclosure. Both hosts retain a manual refresh control when an automatic snapshot is present, respecting the same cooldown. Failed/stale observations remain visible as last-known values; no timestamp expiry fabricates replenishment. Reuse normalized observations in timeline/sort and loaded counts. Visible connected pages poll the existing local auth-files endpoint every 15 seconds, with overlap and stale-session fences. This never calls provider quota endpoints.
 
+Compact credential cards reuse known plan metadata and the same localized Codex plan labels as expanded quotas. This keeps list reads local and avoids deriving subscriptions from observed usage.
+
 ## Alternatives considered
 
 Automatically clicking every card reuses provider parsers but still generates upstream traffic and fails during cooldown. Converting percentages into provider-specific counts invents limits, balances and subscription metadata. A new backend endpoint duplicates a snapshot already returned by the authenticated file list. Keeping only a separate summary panel leaves the main cards and timeline inconsistent.

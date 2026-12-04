@@ -36,6 +36,12 @@ const TILE_ACCENTS: Record<MeterTone, string> = {
 const formatHeadline = (value: number): string =>
   value < 100_000 ? value.toLocaleString() : formatCompactNumber(value);
 
+function MetricValue({ value, percent }: { value: number; percent: boolean }) {
+  const scale = percent ? 10 : 1;
+  const displayed = useCountUp(Math.round(value * scale)) / scale;
+  return percent ? formatPercent(displayed) : displayed.toLocaleString();
+}
+
 export function DashboardPage() {
   const { t, i18n } = useTranslation();
   const serverVersion = useAuthStore((state) => state.serverVersion);
@@ -119,7 +125,7 @@ export function DashboardPage() {
     {
       key: 'success',
       label: t('dashboard.success_rate'),
-      value: traffic.successRate === null ? DASH : formatPercent(traffic.successRate),
+      value: traffic.successRate,
       info: null,
       meter: traffic.successRate,
       tone: successRateTone,
@@ -127,7 +133,7 @@ export function DashboardPage() {
     {
       key: 'credentials',
       label: t('dashboard.stat_credentials'),
-      value: credentials ? credentials.total.toLocaleString() : DASH,
+      value: credentials?.total ?? null,
       info: null,
       meter:
         credentials && credentials.total > 0
@@ -138,7 +144,7 @@ export function DashboardPage() {
     {
       key: 'providerKeys',
       label: t('dashboard.stat_provider_keys'),
-      value: counts.providerKeys === null ? DASH : counts.providerKeys.toLocaleString(),
+      value: counts.providerKeys,
       info: t('dashboard.stat_provider_keys_hint'),
       meter: null,
       tone: undefined,
@@ -146,7 +152,7 @@ export function DashboardPage() {
     {
       key: 'models',
       label: t('dashboard.stat_models'),
-      value: counts.models === null ? DASH : counts.models.toLocaleString(),
+      value: counts.models,
       info: t('dashboard.stat_models_hint'),
       meter: null,
       tone: undefined,
@@ -317,7 +323,13 @@ export function DashboardPage() {
               <span className={styles.statLabel}>{tile.label}</span>
               {tile.info && <InfoTip content={tile.info} label={tile.label} />}
             </div>
-            <strong className={styles.statValue}>{tile.value}</strong>
+            <strong className={styles.statValue}>
+              {tile.value === null ? (
+                DASH
+              ) : (
+                <MetricValue value={tile.value} percent={tile.key === 'success'} />
+              )}
+            </strong>
             {tile.meter !== null && tile.meter !== undefined && (
               <Meter
                 value={tile.meter}
